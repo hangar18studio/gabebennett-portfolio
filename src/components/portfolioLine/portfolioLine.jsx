@@ -1,7 +1,7 @@
 import { Typography, Skeleton } from '@mui/material'
 import CircularProgress from '@mui/material/CircularProgress'
 import { useNavigate } from 'react-router-dom'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { BASE_API_URL } from '@/constants'
 import '@/components/portfolioLine/portfolioLine.scss'
 
@@ -27,19 +27,11 @@ export const PortfolioLine = () => {
         fetchPortfolioItems()
     }, [])
 
-    const handleClickOpen = () => {
-        setOpen(true)
-      };
-
-      const handleClose = () => {
-        setOpen(false)
-      };
-
     return (
     <>
         {portfolioItems ?
             <div className="portfolio-guide">
-                <div className="entries">
+                <div className="entries" id="PortfolioItems">
                     {portfolioItems.map((item, index) => (
                         <div className="entry" key={index}>
                             <h3 className="title big" onClick={() => navigate('/portfolio-piece/' + item.id)}>
@@ -49,8 +41,6 @@ export const PortfolioLine = () => {
                                 <img onClick={() => navigate('/portfolio-piece/' + item.id)}
                                     src={item.better_featured_image.media_details.sizes.thumbnail.source_url}
                                     alt={item.better_featured_image.alt_text}
-                                    width={item.better_featured_image.media_details.sizes.thumbnail.width}
-                                    height={item.better_featured_image.media_details.sizes.thumbnail.height}
                                 />
                                 <Typography variant="body2" sx={{ mt: 1.5 }}>{item.short_description}</Typography>
                             </div>

@@ -1,6 +1,6 @@
 .portfolio-image {
-    max-height: 450px;
     max-width: 100%;
+    border-radius: 20px;
 }
 
 .spinner-container {
@@ -11,17 +11,18 @@
 }
 
 .uk-slidenav {
-    color: #aaa;
+    color: #ccc;
 }
 
 .uk-slideshow-items,
 .uk-slidenav-position {
-    min-height: 450px;
+   min-height: 600px;
+   border-radius: 20px;
 }
 
 .swipe {
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 1rem,
+    font-size: 0.875rem;
 }
 
 .uk-slideshow-items > * {
@@ -32,4 +33,10 @@
 .uk-slidenav-previous:hover,
 .uk-slidenav-next:hover {
     cursor: pointer;
+}
+
+.info-grid {
+    border: 1px dashed #828282;
+    border-radius: 20px;
+    padding: 30px;
 }

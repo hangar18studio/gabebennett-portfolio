@@ -1,5 +1,5 @@
 import { createTheme } from '@mui/material/styles'
-import FFF_Tusj from '@/fonts/fff-tusj-webfont.woff2'
+// import FFF_Tusj from '@/fonts/fff-tusj-webfont.woff2'
 import { grey } from '@mui/material/colors'
 
 export const portfolioTheme = createTheme({
@@ -8,45 +8,48 @@ export const portfolioTheme = createTheme({
     },
     typography: {
         allVariants: {
-            fontFamily: 'Hoefler Text, Georgia, serif',
+            fontFamily: 'Doto, Helvetica, Arial, sans-serif',
             color: '#ebebeb',
         },
         h1: {
-            fontFamily: 'FFF_Tusj',
-            fontSize: '3.25rem',
+            fontFamily: 'Doto, Helvetica, Arial, sans-serif',
+            fontSize: '3rem',
             fontDisplay: 'swap',
         },
         h2: {
-            fontFamily: 'Hoefler Text, Georgia, serif',
+            fontFamily: 'Doto, Helvetica, Arial, sans-serif',
             fontSize: '1.75rem',
             fontDisplay: 'swap',
         },
         h3: {
-            fontFamily: 'Hoefler Text, Georgia, serif',
-            fontSize: '1.5rem',
+            fontFamily: 'Doto, Helvetica, Arial, sans-serif',
+            fontSize: '1rem',
+            lineHeight: '2rem',
             marginTop: '0.3rem',
         },
         body1: {
-           fontSize: '1.125rem',
-           lineHeight: '1.5rem',
-           color: '#aaa'
+           fontSize: '1rem',
+           lineHeight: '1.3rem',
+           color: '#aaa',
+           fontFamily: 'Doto, Helvetica, Arial, sans-serif',
         },
         body2: {
-           fontSize: '1rem',
+           fontSize: '0.875rem',
            color: '#aaa',
-           fontFamily: 'Helvetica, Arial, sans-serif',
+           fontFamily: 'Lato, Helvetica, Arial, sans-serif',
+           fontWeight: 300,
         },
     },
     components: {
-        MuiCssBaseline: {
-            styleOverrides: `
-                @font-face {
-                    font-family: 'FFF_Tusj';
-                    font-style: normal;
-                    src: url(${FFF_Tusj}) format('woff2');
-                }
-            `,
-        },
+        // MuiCssBaseline: {
+        //     styleOverrides: `
+        //         @font-face {
+        //             font-family: 'FFF_Tusj';
+        //             font-style: normal;
+        //             src: url(${FFF_Tusj}) format('woff2');
+        //         }
+        //     `,
+        // },
         MuiSkeleton: {
             styleOverrides: {
                 root: {
@@ -89,11 +92,13 @@ export const portfolioTheme = createTheme({
         MuiDialogTitle: {
             styleOverrides: {
                 root: {
-                    backgroundColor: '#222',
+                    backgroundColor: '#1D1D1D',
                     color: '#fff',
                     paddingTop: '0.625rem',
-                    paddingBottom: '0.625rem',
+                    paddingBottom: '0',
                     paddingRight: '0.625rem',
+                    paddingBottom: '0.7rem',
+                    borderBottom: '1px dashed #828282'
                 },
             },
         },
@@ -112,15 +117,16 @@ export const portfolioTheme = createTheme({
         MuiDialogActions: {
             styleOverrides: {
                 root: {
-                    backgroundColor: '#222',
+                    backgroundColor: '#21D1D1D',
                     color: '#aaa',
+                    borderTop: '1px dashed #828282'
                 },
             },
         },
         MuiButton: {
             styleOverrides: {
                 root: {
-                    fontFamily: 'Helvetica, arial, sans-serif',
+                    fontFamily: 'Lato, Helvetica, arial, sans-serif',
                     color: '#aaa',
                     borderColor: '#666',
                     borderRadius: '0.5rem',
@@ -131,6 +137,7 @@ export const portfolioTheme = createTheme({
             styleOverrides: {
                 root: {
                     borderColor: '#666',
+                    borderStyle: 'dashed',
 
                     "&:before": {
                         borderColor: '#666',

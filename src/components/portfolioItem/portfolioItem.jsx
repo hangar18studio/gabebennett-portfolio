@@ -1,4 +1,5 @@
 import { Typography, useMediaQuery, Skeleton, Button, IconButton, Unstable_Grid2 as Grid } from '@mui/material'
+import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos'
 import UIkit from 'uikit'
 import { useParams, useNavigate } from "react-router-dom"
 import { useTheme } from '@mui/material/styles'
@@ -12,6 +13,7 @@ import { useState, useEffect } from 'react'
 import { BASE_API_URL } from '@/constants'
 import CloseIcon from '@mui/icons-material/Close'
 import '@/components/portfolioItem/portfolioItem.scss'
+import StickyBox from 'react-sticky-box'
 
 export const PortfolioItem = () => {
     const { itemId } = useParams()
@@ -54,15 +56,17 @@ export const PortfolioItem = () => {
     return (
         <Dialog
             onClose={handleClose}
-            fullScreen={isMobile}
+            fullScreen
             fullWidth
             open
-            maxWidth={dialogMax}
-            sx={{ minHeight: '100vh', maxHeight: '100vh' }}>
+            >
 
             <DialogTitle>
                 <Grid container justifyContent="space-between">
-                    <Typography variant="h3">
+                    <IconButton aria-label="go back" size="small" onClick={handleClose}>
+                       <ArrowBackIosIcon sx={{ color: '#aaa' }} />
+                    </IconButton>
+                    <Typography variant="h3" sx={{ fontWeight: 'bold', color: '#ffffff' }}>
                         {portfolioItem
                             ? portfolioItem.title.rendered
                             : <Skeleton variant="text" sx={{ fontSize: '1.8rem', width: '12rem', mt: -0.6 }} />
@@ -77,34 +81,45 @@ export const PortfolioItem = () => {
             {portfolioItem ?
                 <DialogContent>
                     <Grid container spacing={4}>
-                        <Grid xs={12} md={6}>
+                        <Grid xs={12} md={8}>
                             {portfolioItem.images.length > 1 ?
-                                <div className="uk-slidenav-position" data-uk-slideshow="ratio: false">
-                                    <ul className="uk-slideshow-items"
-                                        style={{ backgroundColor: portfolioItem.enable_white_bg == 1 ? '#fff' : '' }}>
+                                // <div className="uk-slidenav-position" data-uk-slideshow="ratio: false">
+                                //     <ul className="uk-slideshow-items"
+                                //         style={{ backgroundColor: portfolioItem.enable_white_bg == 1 ? '#fff' : '' }}>
+                                //         {portfolioItem.images.map((item, index) => (
+                                //             <li key={index} style={{ textAlign: 'center' }}>
+                                //                 <img src={item.guid} style={{ maxHeight: '600px' }} className="portfolio-image" alt={item.post_excerpt} />
+                                //             </li>
+                                //             ))
+                                //         }
+                                //     </ul>
+                                //     <div className="slideshow-controls" style={{ textAlign: 'center', marginTop: '-1rem' }}>
+                                //         <a className="uk-slidenav uk-slidenav-contrast uk-slidenav-previous uk-position-medium"
+                                //             href=""
+                                //             data-uk-slidenav-previous
+                                //             data-uk-slideshow-item="previous">
+                                //         </a>
 
-                                        {portfolioItem.images.map((item, index) => (
-                                            <li key={index} style={{ textAlign: 'center' }}>
-                                                <img src={item.guid} className="portfolio-image" alt={item.post_excerpt} />
-                                            </li>
-                                            ))
-                                        }
-                                    </ul>
-                                    <div style={{ textAlign: 'center', marginTop: '-1.25rem' }}>
-                                        <a className="uk-slidenav uk-slidenav-contrast uk-slidenav-previous uk-position-medium"
-                                            href=""
-                                            data-uk-slidenav-previous
-                                            data-uk-slideshow-item="previous">
-                                        </a>
+                                //         <span className="swipe">Swipe on Image</span>
 
-                                        <span className="swipe">Swipe on Image</span>
-
-                                        <a className="uk-slidenav uk-slidenav-contrast uk-slidenav-next uk-position-medium"
-                                            href=""
-                                            data-uk-slidenav-next
-                                            uk-slideshow-item="next">
-                                        </a>
-                                    </div>
+                                //         <a className="uk-slidenav uk-slidenav-contrast uk-slidenav-next uk-position-medium"
+                                //             href=""
+                                //             data-uk-slidenav-next
+                                //             uk-slideshow-item="next">
+                                //         </a>
+                                //     </div>
+                                // </div>
+                                <div style={{ textAlign: 'center' }}>
+                                    { portfolioItem.images.map((item, index) => (
+                                        <div key={index} style={{ textAlign: 'center', marginBottom: '2rem' }}>
+                                            <div data-uk-lightbox>
+                                                <a href={item.guid} data-caption={item.post_excerpt}>
+                                                    <img src={item.guid} className="portfolio-image" alt={item.post_excerpt} />
+                                                </a>
+                                            </div>
+                                        </div>
+                                        ))
+                                    }
                                 </div>
                                 :
                                 <div style={{ textAlign: 'center' }}>
@@ -112,30 +127,33 @@ export const PortfolioItem = () => {
                                         src={portfolioItem.images[0].guid}
                                         alt={portfolioItem.images[0].post_excerpt}
                                         className="portfolio-image"
-                                        style={{ maxHeight: '32.5rem' }}
                                     />
                                 </div>
                             }
                         </Grid>
 
-                        <Grid xs={12} md={6} lg={5}>
-                            <Typography variant="body2" sx={{ mt: -0.6, color: '#fff' }}>Description</Typography>
-                            <Divider sx={{ mt: 0.5, mb: 1 }} />
-                            <Typography variant="body2" sx={{ mb: 3 }}
-                                dangerouslySetInnerHTML={{ __html: portfolioItem.description }}>
-                            </Typography>
+                        <Grid xs={12} md={5} lg={4}>
+                            <StickyBox offsetTop={2} offsetBottom={20}>
+                                <div className="info-grid uk-card uk-card-default">
+                                    <Typography variant="body2" sx={{ mt: -0.6, color: '#fff' }}>Description</Typography>
+                                    <Divider sx={{ mt: 0.5, mb: 1 }} />
+                                    <Typography variant="body2" sx={{ mb: 3 }}
+                                        dangerouslySetInnerHTML={{ __html: portfolioItem.description }}>
+                                    </Typography>
 
-                            <Typography variant="body2" sx={{ color: '#fff' }}>Credits</Typography>
-                            <Divider sx={{ mt: 0.5, mb: 1 }} />
-                            <Typography variant="body2" sx={{ mb: 3 }}
-                                dangerouslySetInnerHTML={{ __html: portfolioItem.credits }}>
-                            </Typography>
+                                    <Typography variant="body2" sx={{ color: '#fff' }}>Credits</Typography>
+                                    <Divider sx={{ mt: 0.5, mb: 1 }} />
+                                    <Typography variant="body2" sx={{ mb: 3 }}
+                                        dangerouslySetInnerHTML={{ __html: portfolioItem.credits }}>
+                                    </Typography>
 
-                            <Typography variant="body2" sx={{ color: '#fff' }}>Tech</Typography>
-                            <Divider sx={{ mt: 0.5, mb: 1 }} />
-                            <Typography variant="body2" sx={{ mb: 10 }}>
-                                {portfolioItem.tech}
-                            </Typography>
+                                    <Typography variant="body2" sx={{ color: '#fff' }}>Tech</Typography>
+                                    <Divider sx={{ mt: 0.5, mb: 1 }} />
+                                    <Typography variant="body2" sx={{ mb: 3 }}>
+                                        {portfolioItem.tech}
+                                    </Typography>
+                                </div>
+                            </StickyBox>
                         </Grid>
                     </Grid>
                 </DialogContent>
@@ -145,7 +163,7 @@ export const PortfolioItem = () => {
                 </div>
             }
 
-            <DialogActions>
+            <DialogActions sx={{display: 'none'}}>
                 <Grid container sx={{ width: '100%' }} justifyContent="space-between">
                     <Grid sx={{ mt: 0.85, ml: 2 }}>
                     {isMedium || !isMobile &&

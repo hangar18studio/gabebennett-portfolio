@@ -1,0 +1,70 @@
+$bp1: 58.688rem; /* 939px */
+$bp2: 49.313rem; /* 789px */
+$bp3: 42rem; /* 672px */
+
+.skills-tech {
+    margin: 1rem 2rem 2rem 2rem;
+    display: none;
+}
+
+.skills-row {
+    display: inline;
+}
+
+@media only screen and (min-width: 500px) {
+	.skills-tech {
+        display: block;
+    }
+}
+
+.socials {
+    margin-left: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed #828282;
+
+    @media (max-width: $bp3) {
+        border-bottom: none;
+    }
+}
+
+.logo {
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: -1.3rem;
+    width: 135px;
+    height: 135px;
+
+    @media (max-width: $bp3) {
+        width: 75px;
+        height: 75px;
+        margin-left: -20px;
+    }
+}
+
+.linkedin {
+    margin-top: 0.05rem;
+    margin-right: 0.75rem;
+    opacity: 0.7;
+
+    &:hover {
+        opacity: 1;
+    }
+}
+
+.github {
+    opacity: 0.7;
+
+    &:hover {
+        opacity: 1;
+    }
+}
+
+.resume {
+    text-decoration: none;
+    float: right;
+    margin-top: 6px;
+
+    @media (max-width: $bp3) {
+        margin-right: 40px;
+    }
+}
